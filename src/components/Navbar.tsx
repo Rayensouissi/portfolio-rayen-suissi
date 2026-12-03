@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Moon, Sun, Mail } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Moon, Sun, Mail, Menu, X } from "lucide-react";
 import { profile } from "@/data/portfolioData";
 
 const links = [
@@ -15,6 +15,7 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
   const [activeSection, setActiveSection] = useState("");
   const [badge, setBadge] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const d = Math.ceil(
@@ -54,7 +55,6 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
 
   useEffect(() => {
     try {
-      // Default to light mode
       const savedTheme = localStorage.getItem("theme");
       if (!savedTheme || savedTheme === "light") {
         document.documentElement.classList.remove("dark");
@@ -62,89 +62,141 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
     } catch {}
   }, []);
 
+  const handleLinkClick = () => {
+    setMobileMenuOpen(false);
+  };
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 px-4">
-      <motion.nav
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        className={`
-          glass max-w-5xl w-full rounded-full px-6 py-3
-          transition-all duration-300
-          ${scrolled ? "shadow-soft-lg" : "shadow-soft"}
-        `}
-        aria-label="Navigation principale"
-      >
-        <div className="flex items-center gap-6">
-          {/* Monogram */}
-          <a
-            href="#top"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 font-bold text-white shadow-sm transition-transform hover:scale-105"
-          >
-            MRS
-          </a>
+    <>
+      <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-2 px-2 md:pt-4 md:px-4">
+        <motion.nav
+          initial={{ y: -20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          className={`
+            glass max-w-5xl w-full rounded-full px-3 py-2 md:px-6 md:py-3
+            transition-all duration-300
+            ${scrolled ? "shadow-soft-lg" : "shadow-soft"}
+          `}
+          aria-label="Navigation principale"
+        >
+          <div className="flex items-center gap-2 md:gap-6">
+            {/* Monogram */}
+            <a
+              href="#top"
+              className="flex h-8 w-8 md:h-9 md:w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 text-xs md:text-sm font-bold text-white shadow-sm transition-transform hover:scale-105"
+            >
+              MRS
+            </a>
 
-          {/* Badge de disponibilité */}
-          {badge && (
-            <div className="hidden items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 sm:flex">
-              <span className="h-2 w-2 animate-pulse-soft rounded-full bg-emerald-500" />
-              {badge}
+            {/* Badge de disponibilité */}
+            {badge && (
+              <div className="hidden items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 sm:flex">
+                <span className="h-2 w-2 animate-pulse-soft rounded-full bg-emerald-500" />
+                {badge}
+              </div>
+            )}
+
+            {/* Navigation Links Desktop */}
+            <div className="relative ml-auto hidden items-center gap-1 md:flex">
+              {links.map(([label, hash]) => {
+                const isActive = activeSection === hash.slice(1);
+                return (
+                  <a
+                    key={hash}
+                    href={hash}
+                    className={`
+                      relative px-3 py-1.5 text-sm font-medium transition-colors
+                      ${
+                        isActive
+                          ? "text-emerald-700 dark:text-emerald-400"
+                          : "text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
+                      }
+                    `}
+                  >
+                    {label}
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeNav"
+                        className="absolute inset-0 -z-10 rounded-full bg-emerald-500/10"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 30,
+                        }}
+                      />
+                    )}
+                  </a>
+                );
+              })}
             </div>
-          )}
 
-          {/* Navigation Links avec indicateur actif */}
-          <div className="relative ml-auto hidden items-center gap-1 md:flex">
-            {links.map(([label, hash]) => {
-              const isActive = activeSection === hash.slice(1);
-              return (
-                <a
-                  key={hash}
-                  href={hash}
-                  className={`
-                    relative px-3 py-1.5 text-sm font-medium transition-colors
-                    ${
-                      isActive
-                        ? "text-emerald-700 dark:text-emerald-400"
-                        : "text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
-                    }
-                  `}
-                >
-                  {label}
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeNav"
-                      className="absolute inset-0 -z-10 rounded-full bg-emerald-500/10"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 30,
-                      }}
-                    />
-                  )}
-                </a>
-              );
-            })}
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="ml-auto rounded-full p-2 text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 md:hidden"
+              aria-label="Menu"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+
+            {/* Theme Toggle */}
+            <button
+              onClick={toggleTheme}
+              aria-label="Changer de thème"
+              className="rounded-full p-2 text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+            >
+              <Sun className="hidden h-4 w-4 dark:block" />
+              <Moon className="h-4 w-4 dark:hidden" />
+            </button>
+
+            {/* Contact CTA Desktop */}
+            <button
+              onClick={onContact}
+              className="hidden md:flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-emerald-700 hover:shadow-glow-emerald"
+            >
+              <Mail className="h-4 w-4" />
+              <span className="hidden sm:inline">Contact</span>
+            </button>
           </div>
+        </motion.nav>
+      </header>
 
-          {/* Theme Toggle */}
-          <button
-            onClick={toggleTheme}
-            aria-label="Changer de thème"
-            className="rounded-full p-2 text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+      {/* Mobile Menu Dropdown */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="fixed top-16 left-2 right-2 z-40 md:hidden"
           >
-            <Sun className="hidden h-4 w-4 dark:block" />
-            <Moon className="h-4 w-4 dark:hidden" />
-          </button>
-
-          {/* Contact CTA */}
-          <button
-            onClick={onContact}
-            className="flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-emerald-700 hover:shadow-glow-emerald"
-          >
-            <Mail className="h-4 w-4" />
-            <span className="hidden sm:inline">Contact</span>
-          </button>
-        </div>
-      </motion.nav>
-    </header>
+            <div className="glass overflow-hidden rounded-2xl shadow-soft-lg">
+              <div className="flex flex-col p-2">
+                {links.map(([label, hash]) => (
+                  <a
+                    key={hash}
+                    href={hash}
+                    onClick={handleLinkClick}
+                    className="rounded-lg px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-emerald-500/10 hover:text-emerald-600 dark:text-slate-200 dark:hover:text-emerald-400"
+                  >
+                    {label}
+                  </a>
+                ))}
+                <button
+                  onClick={() => {
+                    onContact();
+                    handleLinkClick();
+                  }}
+                  className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+                >
+                  <Mail className="h-4 w-4" />
+                  <span>Me contacter</span>
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
