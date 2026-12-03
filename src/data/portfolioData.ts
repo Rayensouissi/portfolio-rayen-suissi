@@ -23,6 +23,85 @@ export const focuses: Record<Focus, { label: string; title: string; pitch: strin
   ai: { label: "🔗 Blockchain / IA", title: "Blockchain et IA : de Hedera aux LLM locaux", pitch: "Certifié Hedera (HCDA), Rayen intègre aussi l’IA dans des applications réelles : vérification automatique de virements, Ollama et LLM.", skills: ["Hedera HCDA", "Ollama", "Intégration LLM", "Python"], pillars: ["qa"], projects: ["fallahsmart", "talabatn", "callverse", "terranav"] },
 };
 
+export type MasteryLevel = "core" | "advanced" | "solid" | "emerging";
+export type SkillDomain = "fullstack" | "cloud" | "qa" | "blockchain-ai";
+
+export interface Skill {
+  name: string;
+  level: MasteryLevel;
+  domains: SkillDomain[];
+  proof: string; // Preuve concrète d'usage
+}
+
+export const masteryLevels = {
+  core: {
+    id: "core" as MasteryLevel,
+    label: "Maîtrise Forte",
+    description: "Production & Projets Complets",
+    color: "emerald",
+    order: 1,
+  },
+  advanced: {
+    id: "advanced" as MasteryLevel,
+    label: "Maîtrise Avancée",
+    description: "Architecture, Cloud & Automatisation",
+    color: "blue",
+    order: 2,
+  },
+  solid: {
+    id: "solid" as MasteryLevel,
+    label: "Pratique Solide",
+    description: "Intégration Applicative",
+    color: "violet",
+    order: 3,
+  },
+  emerging: {
+    id: "emerging" as MasteryLevel,
+    label: "Exploration & IA",
+    description: "Veille Active & Prototypage",
+    color: "amber",
+    order: 4,
+  },
+};
+
+export const skills: Skill[] = [
+  // Niveau 1 — Cœur de Maîtrise
+  { name: "Java & Spring Boot", level: "core", domains: ["fullstack"], proof: "API REST & microservices sur FallahSmart et plateforme e-learning" },
+  { name: "Angular", level: "core", domains: ["fullstack"], proof: "Interfaces complètes sur FallahSmart et plateforme e-learning" },
+  { name: "React.js", level: "core", domains: ["fullstack"], proof: "Stack MERN sur Callverse et applications web modernes" },
+  { name: "Node.js / TypeScript", level: "core", domains: ["fullstack", "qa"], proof: "Back-end MERN et agent QA TalabaTN" },
+  { name: "Docker", level: "core", domains: ["cloud"], proof: "Conteneurisation de tous les projets microservices" },
+  { name: "Git & GitHub Actions", level: "core", domains: ["cloud"], proof: "CI/CD automatisé sur FallahSmart et TalabaTN" },
+  { name: "MySQL & MongoDB", level: "core", domains: ["fullstack"], proof: "Bases de données relationnelles (FallahSmart) et NoSQL (Callverse)" },
+
+  // Niveau 2 — Maîtrise Avancée
+  { name: "Kubernetes & Helm", level: "advanced", domains: ["cloud"], proof: "Orchestration microservices FallahSmart sur cluster K8s" },
+  { name: "OpenStack", level: "advanced", domains: ["cloud"], proof: "Déploiement cloud privé architecture FallahSmart" },
+  { name: "Jenkins & Maven", level: "advanced", domains: ["cloud"], proof: "Pipeline CI/CD automatisé et build Java" },
+  { name: "Playwright (Tests E2E & OWASP)", level: "advanced", domains: ["qa"], proof: "Agent automatisé TalabaTN : tests E2E et audits sécurité" },
+  { name: "Linux (Ubuntu)", level: "advanced", domains: ["cloud"], proof: "Administration serveurs et environnements de déploiement" },
+  { name: "Oracle SQL / PL-SQL", level: "advanced", domains: ["fullstack"], proof: "Requêtes complexes et procédures stockées en contexte entreprise" },
+
+  // Niveau 3 — Pratique Solide
+  { name: "PHP / Symfony", level: "solid", domains: ["fullstack"], proof: "Applications web et intégration backend" },
+  { name: "JavaFX", level: "solid", domains: ["fullstack"], proof: "Application desktop TerraNav-JFX avec architecture OO avancée" },
+  { name: "Python", level: "solid", domains: ["qa", "blockchain-ai"], proof: "Scripts d'automatisation et intégration IA" },
+  { name: "Jasmine & Karma", level: "solid", domains: ["qa"], proof: "Tests unitaires Angular sur projets front-end" },
+  { name: "Hedera (HCDA — Certifié Oct. 2026)", level: "solid", domains: ["blockchain-ai"], proof: "Certification officielle Hedera Certified Developer Associate" },
+
+  // Niveau 4 — Exploration & IA
+  { name: "Ollama & Workflows IA / LLM", level: "emerging", domains: ["blockchain-ai"], proof: "Intégration LLM locaux et workflows IA pour prototypage" },
+  { name: "Google Colab", level: "emerging", domains: ["blockchain-ai"], proof: "Expérimentation Python et modèles ML" },
+];
+
+export const skillDomains = {
+  fullstack: { id: "fullstack" as SkillDomain, label: "Full-Stack", icon: "💻" },
+  cloud: { id: "cloud" as SkillDomain, label: "Cloud & DevOps", icon: "☁️" },
+  qa: { id: "qa" as SkillDomain, label: "QA & Tests", icon: "🧪" },
+  "blockchain-ai": { id: "blockchain-ai" as SkillDomain, label: "Blockchain & IA", icon: "🔗" },
+};
+
+// Anciens pillars pour compatibilité (si utilisé ailleurs)
 export const pillars = [
   { id: "fullstack", name: "Développement Full-Stack", items: ["Java", "Spring Boot", "Angular", "React.js", "Node.js", "TypeScript", "PHP/Symfony", "JavaFX", "MySQL", "MongoDB", "Oracle SQL/PL-SQL"] },
   { id: "cloud", name: "Cloud & Orchestration", items: ["OpenStack", "Kubernetes", "Helm", "Docker", "Linux (Ubuntu)", "Microservices"] },
