@@ -22,7 +22,7 @@ export default function HeroSection({
   const a = profile.availability[contract];
 
   return (
-    <section id="top" className="relative mx-auto max-w-6xl px-4 pb-24 pt-32 sm:pt-40">
+    <section id="top" className="relative mx-auto max-w-6xl px-4 pb-16 pt-20 sm:pb-24 sm:pt-32 md:pt-40">
       {/* Halo lumineux subtil */}
       <div className="hero-glow" />
 
@@ -31,17 +31,17 @@ export default function HeroSection({
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="mb-8 flex flex-wrap gap-3"
+        className="mb-6 flex flex-wrap gap-2 sm:mb-8 sm:gap-3"
       >
-        <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-4 py-2 font-medium text-emerald-700 backdrop-blur-sm dark:text-emerald-400">
-          <span className="h-2.5 w-2.5 animate-pulse-soft rounded-full bg-emerald-500 shadow-glow-emerald" />
-          <span className="text-sm">
+        <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-700 backdrop-blur-sm dark:text-emerald-400 sm:px-4 sm:py-2 sm:text-sm">
+          <span className="h-2 w-2 animate-pulse-soft rounded-full bg-emerald-500 shadow-glow-emerald sm:h-2.5 sm:w-2.5" />
+          <span className="text-xs sm:text-sm">
             Stage dès le {profile.availability.stage.date}
           </span>
         </div>
-        <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-4 py-2 font-medium text-amber-700 backdrop-blur-sm dark:text-amber-400">
-          <span className="h-2.5 w-2.5 animate-pulse-soft rounded-full bg-amber-500" />
-          <span className="text-sm">
+        <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-700 backdrop-blur-sm dark:text-amber-400 sm:px-4 sm:py-2 sm:text-sm">
+          <span className="h-2 w-2 animate-pulse-soft rounded-full bg-amber-500 sm:h-2.5 sm:w-2.5" />
+          <span className="text-xs sm:text-sm">
             Alternance dès le {profile.availability.alternance.date}
           </span>
         </div>
@@ -52,7 +52,7 @@ export default function HeroSection({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
-        className="font-mono text-sm tracking-wide text-slate-500 dark:text-slate-400"
+        className="text-xs font-mono tracking-wide text-slate-500 dark:text-slate-400 sm:text-sm"
       >
         Mohamed Rayen Suissi
       </motion.p>
@@ -64,7 +64,7 @@ export default function HeroSection({
         transition={{ delay: 0.3 }}
         role="group"
         aria-label="Choisissez votre besoin"
-        className="my-6 inline-flex flex-wrap gap-2 rounded-full bg-white/50 p-1.5 shadow-soft backdrop-blur-sm dark:bg-slate-900/50"
+        className="my-4 inline-flex w-full flex-wrap gap-2 overflow-x-auto rounded-2xl bg-white/50 p-1.5 shadow-soft backdrop-blur-sm dark:bg-slate-900/50 sm:my-6 sm:w-auto sm:rounded-full"
       >
         {(Object.keys(focuses) as Focus[]).map((k) => (
           <button
@@ -72,7 +72,7 @@ export default function HeroSection({
             onClick={() => setFocus(k)}
             aria-pressed={focus === k}
             className={`
-              relative rounded-full px-5 py-2.5 text-sm font-semibold transition-colors
+              relative shrink-0 rounded-full px-3 py-2 text-xs font-semibold transition-colors sm:px-5 sm:py-2.5 sm:text-sm
               ${
                 focus === k
                   ? "text-white"
@@ -109,7 +109,7 @@ export default function HeroSection({
               transition={{ duration: 0.3, ease: "easeOut" }}
             >
               {/* Titre principal avec accent serif sur un mot */}
-              <h1 className="text-4xl font-bold leading-tight tracking-tight text-anthracite dark:text-white sm:text-5xl lg:text-6xl">
+              <h1 className="text-2xl font-bold leading-tight tracking-tight text-anthracite dark:text-white sm:text-4xl md:text-5xl lg:text-6xl">
                 {f.title.split(" ").map((word, i) =>
                   i === 0 ? (
                     <span key={i} className="font-serif italic text-emerald-600 dark:text-emerald-400">
