@@ -1,35 +1,151 @@
-import { Award } from "lucide-react";
+"use client";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { Award, GraduationCap, Briefcase, Heart } from "lucide-react";
 import { certification, education, experiences, softSkills } from "@/data/portfolioData";
 
-function Col({ title, items }: { title: string; items: { period: string; title: string; text: string }[] }) {
+function TimelineColumn({
+  title,
+  icon: Icon,
+  items,
+}: {
+  title: string;
+  icon: React.ElementType;
+  items: { period: string; title: string; text: string }[];
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
+  const y = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [40, 0, 0, -40]);
+
   return (
-    <div>
-      <h3 className="mb-4 text-lg font-semibold">{title}</h3>
-      <ol className="space-y-5 border-l-2 border-emerald-500/40 pl-5">
-        {items.map((i) => (
-          <li key={i.title} className="relative">
-            <span className="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full bg-emerald-500" />
-            <p className="font-mono text-xs text-slate-500">{i.period}</p>
-            <p className="font-medium">{i.title}</p>
-            <p className="text-sm text-slate-600 dark:text-slate-300">{i.text}</p>
-          </li>
+    <motion.div ref={ref} style={{ opacity, y }} className="space-y-6">
+      {/* En-tête */}
+      <div className="flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/10">
+          <Icon className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+        </div>
+        <h3 className="text-xl font-bold">{title}</h3>
+      </div>
+
+      {/* Timeline verticale */}
+      <div className="relative space-y-8 border-l-2 border-emerald-500/30 pl-8">
+        {items.map((item, idx) => (
+          <motion.div
+            key={item.title}
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: idx * 0.1 }}
+            className="relative"
+          >
+            {/* Point lumineux */}
+            <div className="absolute -left-[37px] top-2 flex h-4 w-4 items-center justify-center">
+              <div className="h-3 w-3 rounded-full bg-emerald-500 shadow-glow-emerald" />
+            </div>
+
+            {/* Contenu */}
+            <div className="space-y-1">
+              <p className="font-mono text-xs font-medium uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
+                {item.period}
+              </p>
+              <p className="font-semibold leading-tight">{item.title}</p>
+              <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {item.text}
+              </p>
+            </div>
+          </motion.div>
         ))}
-      </ol>
-    </div>
+      </div>
+    </motion.div>
   );
 }
 
 export default function ExperienceTimeline() {
   return (
-    <section id="parcours" className="mx-auto max-w-6xl px-4 py-14">
-      <h2 className="text-2xl font-bold sm:text-3xl">Parcours</h2>
-      <div className="mt-6 grid gap-10 md:grid-cols-2">
-        <Col title="Formation" items={education.map((e) => ({ period: e.period, title: e.title, text: e.place }))} />
-        <Col title="Expériences" items={experiences} />
+    <section id="parcours" className="mx-auto max-w-6xl px-4 py-24">
+      {/* En-tête */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="mb-12"
+      >
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <span className="font-serif italic text-emerald-600 dark:text-emerald-400">Parcours</span> & Formation
+        </h2>
+        <p className="mt-3 max-w-2xl text-lg text-slate-600 dark:text-slate-300">
+          Double diplôme d'ingénieur, expériences professionnelles et certifications
+        </p>
+      </motion.div>
+
+      {/* Colonnes Formation & Expériences */}
+      <div className="grid gap-12 md:grid-cols-2">
+        <TimelineColumn
+          title="Formation"
+          icon={GraduationCap}
+          items={education.map((e) => ({
+            period: e.period,
+            title: e.title,
+            text: e.place,
+          }))}
+        />
+        <TimelineColumn
+          title="Expériences"
+          icon={Briefcase}
+          items={experiences}
+        />
       </div>
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
-        <div className="flex gap-3 rounded-2xl border border-emerald-500 bg-emerald-500/5 p-5"><Award className="h-6 w-6 shrink-0 text-emerald-600" /><div><p className="font-semibold">{certification.title}</p><p className="text-sm text-slate-600 dark:text-slate-300">{certification.by}, obtenue en {certification.date}</p></div></div>
-        <div className="rounded-2xl border border-slate-200 p-5 text-sm dark:border-slate-800"><p className="font-semibold">Soft skills</p><p className="mt-1 text-slate-600 dark:text-slate-300">{softSkills}</p></div>
+
+      {/* Certification & Soft Skills */}
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
+        {/* Certification Hedera */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="glass group rounded-3xl p-6 shadow-soft transition-all hover:shadow-soft-lg"
+        >
+          <div className="flex gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/10">
+              <Award className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+            </div>
+            <div className="space-y-1">
+              <p className="font-semibold leading-tight">{certification.title}</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">
+                {certification.by}
+              </p>
+              <p className="font-mono text-xs font-medium uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
+                Obtenue en {certification.date}
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Soft Skills */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+          className="glass group rounded-3xl p-6 shadow-soft transition-all hover:shadow-soft-lg"
+        >
+          <div className="flex gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-500/10">
+              <Heart className="h-6 w-6 text-amber-600 dark:text-amber-400" />
+            </div>
+            <div className="space-y-1">
+              <p className="font-semibold">Soft Skills</p>
+              <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {softSkills}
+              </p>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

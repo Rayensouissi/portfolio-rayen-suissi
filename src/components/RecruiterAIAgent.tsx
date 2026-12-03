@@ -1,66 +1,318 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Bot, Send, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Bot, Send, X, Sparkles, FileText, Mail, Calendar } from "lucide-react";
 import { fallbackAnswer } from "@/lib/fallback";
+import { profile } from "@/data/portfolioData";
 
 type Msg = { role: "user" | "assistant"; content: string };
-const CHIPS = [
-  "Pourquoi devrais-je recruter Rayen ?",
-  "Est-il disponible pour une alternance en sept. 2027 ou un stage en avril 2027 ?",
-  "Quel est son niveau en Cloud, DevOps et Kubernetes ?",
-  "Génère un résumé de son profil pour mon manager technique",
+
+const QUICK_ACTIONS = [
+  { icon: FileText, label: "Télécharger le CV", action: "cv" },
+  { icon: Mail, label: "Contacter Rayen", action: "contact" },
+  { icon: Calendar, label: "Disponibilités", action: "dates" },
 ];
 
-function Chat({ msgs, loading, send, h }: { msgs: Msg[]; loading: boolean; send: (t: string) => void; h: string }) {
-  const [v, setV] = useState("");
-  const end = useRef<HTMLDivElement>(null);
-  useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }); }, [msgs, loading]);
+const SUGGESTIONS = [
+  "Pourquoi recruter Rayen pour mon équipe ?",
+  "Quel est son niveau en Cloud & Kubernetes ?",
+  "Est-il disponible pour une alternance dès septembre 2027 ?",
+  "Génère un résumé technique pour mon manager",
+];
+
+function ChatInterface({
+  msgs,
+  loading,
+  send,
+  heightClass,
+  onQuickAction,
+}: {
+  msgs: Msg[];
+  loading: boolean;
+  send: (t: string) => void;
+  heightClass: string;
+  onQuickAction: (action: string) => void;
+}) {
+  const [inputValue, setInputValue] = useState("");
+  const endRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [msgs, loading]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (inputValue.trim()) {
+      send(inputValue.trim());
+      setInputValue("");
+    }
+  };
+
   return (
     <div className="flex flex-col">
-      <div className={`${h} space-y-3 overflow-y-auto p-4`} aria-live="polite">
-        {msgs.map((m, i) => <div key={i} className={m.role === "user" ? "ml-auto max-w-[85%] whitespace-pre-line rounded-2xl rounded-br-sm bg-emerald-600 px-4 py-2 text-white" : "max-w-[90%] whitespace-pre-line rounded-2xl rounded-bl-sm bg-slate-100 px-4 py-2 dark:bg-slate-800"}>{m.content}</div>)}
-        {loading && <div className="max-w-[90%] rounded-2xl bg-slate-100 px-4 py-2 text-slate-500 dark:bg-slate-800">RayenAI réfléchit…</div>}
-        <div ref={end} />
+      {/* Messages */}
+      <div className={`${heightClass} space-y-4 overflow-y-auto p-6`} aria-live="polite">
+        <AnimatePresence initial={false}>
+          {msgs.map((m, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 10, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.2 }}
+              className={
+                m.role === "user"
+                  ? "ml-auto max-w-[85%]"
+                  : "mr-auto max-w-[90%]"
+              }
+            >
+              <div
+                className={
+                  m.role === "user"
+                    ? "rounded-2xl rounded-br-md bg-gradient-to-br from-emerald-600 to-emerald-700 px-5 py-3 text-white shadow-sm"
+                    : "glass rounded-2xl rounded-bl-md px-5 py-3 shadow-soft"
+                }
+              >
+                <p className="whitespace-pre-line leading-relaxed">
+                  {m.content}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+
+        {/* Indicateur de frappe */}
+        {loading && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mr-auto max-w-[90%]"
+          >
+            <div className="glass rounded-2xl rounded-bl-md px-5 py-3 shadow-soft">
+              <div className="flex items-center gap-2">
+                <div className="flex gap-1">
+                  <motion.div
+                    animate={{ y: [0, -8, 0] }}
+                    transition={{ repeat: Infinity, duration: 0.6, delay: 0 }}
+                    className="h-2 w-2 rounded-full bg-emerald-500"
+                  />
+                  <motion.div
+                    animate={{ y: [0, -8, 0] }}
+                    transition={{ repeat: Infinity, duration: 0.6, delay: 0.2 }}
+                    className="h-2 w-2 rounded-full bg-emerald-500"
+                  />
+                  <motion.div
+                    animate={{ y: [0, -8, 0] }}
+                    transition={{ repeat: Infinity, duration: 0.6, delay: 0.4 }}
+                    className="h-2 w-2 rounded-full bg-emerald-500"
+                  />
+                </div>
+                <span className="text-sm text-slate-500">RayenAI réfléchit…</span>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        <div ref={endRef} />
       </div>
-      <div className="flex flex-wrap gap-2 px-4 pb-3">{CHIPS.map((c) => <button key={c} onClick={() => send(c)} className="rounded-full border border-slate-300 px-3 py-1 text-left text-xs hover:border-emerald-500 dark:border-slate-700">{c}</button>)}</div>
-      <form onSubmit={(e) => { e.preventDefault(); if (v.trim()) { send(v.trim()); setV(""); } }} className="flex border-t border-slate-200 dark:border-slate-800">
-        <input value={v} onChange={(e) => setV(e.target.value)} aria-label="Votre question" placeholder="Posez votre question…" className="min-w-0 flex-1 bg-transparent px-4 py-3 outline-none" />
-        <button aria-label="Envoyer" className="px-4 text-emerald-600"><Send className="h-5 w-5" /></button>
+
+      {/* Quick Actions */}
+      {msgs.length <= 1 && (
+        <div className="border-t border-slate-200 px-6 py-4 dark:border-slate-800">
+          <p className="mb-3 text-xs font-medium uppercase tracking-wide text-slate-500">
+            Actions rapides
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {QUICK_ACTIONS.map(({ icon: Icon, label, action }) => (
+              <button
+                key={action}
+                onClick={() => onQuickAction(action)}
+                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm transition-all hover:border-emerald-500 hover:bg-emerald-500/5 dark:border-slate-700 dark:bg-slate-900/50"
+              >
+                <Icon className="h-4 w-4" />
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Suggestions horizontales scrollables */}
+      <div className="border-t border-slate-200 px-6 py-4 dark:border-slate-800">
+        <div className="no-scrollbar -mx-2 flex gap-2 overflow-x-auto px-2">
+          {SUGGESTIONS.map((suggestion) => (
+            <button
+              key={suggestion}
+              onClick={() => send(suggestion)}
+              className="shrink-0 rounded-full border border-slate-300 bg-white px-4 py-2 text-left text-sm transition-all hover:border-emerald-500 hover:bg-emerald-500/5 dark:border-slate-700 dark:bg-slate-900/50"
+            >
+              {suggestion}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Input */}
+      <form
+        onSubmit={handleSubmit}
+        className="flex items-center gap-3 border-t border-slate-200 px-6 py-4 dark:border-slate-800"
+      >
+        <input
+          ref={inputRef}
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          aria-label="Votre question"
+          placeholder="Posez votre question à RayenAI…"
+          className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400"
+        />
+        <button
+          type="submit"
+          aria-label="Envoyer"
+          disabled={!inputValue.trim()}
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-600 text-white shadow-sm transition-all hover:bg-emerald-700 hover:shadow-glow-emerald disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <Send className="h-4 w-4" />
+        </button>
       </form>
     </div>
   );
 }
 
 export default function RecruiterAIAgent() {
-  const [msgs, setMsgs] = useState<Msg[]>([{ role: "assistant", content: "Bonjour ! Je suis RayenAI, l’assistant de Mohamed Rayen Suissi. Posez-moi vos questions sur son profil, ses projets et ses disponibilités : stage dès le 12 avril 2027, alternance dès le 1er septembre 2027." }]);
+  const [msgs, setMsgs] = useState<Msg[]>([
+    {
+      role: "assistant",
+      content:
+        "Bonjour ! 👋\n\nJe suis RayenAI, l'assistant de Mohamed Rayen Suissi.\n\nVous recrutez pour un stage dès avril 2027, une alternance dès septembre 2027, ou vous souhaitez simplement explorer son profil technique ?\n\nJe suis là pour vous guider et répondre à toutes vos questions.",
+    },
+  ]);
   const [loading, setLoading] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   const send = async (text: string) => {
-    const next: Msg[] = [...msgs, { role: "user", content: text }];
-    setMsgs(next);
+    const nextMsgs: Msg[] = [...msgs, { role: "user", content: text }];
+    setMsgs(nextMsgs);
     setLoading(true);
+
     let reply = "";
     try {
-      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next.slice(1) }) });
+      const r = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: nextMsgs.slice(1) }),
+      });
       if (r.ok) reply = (await r.json()).reply || "";
     } catch {}
-    if (!reply) { await new Promise((r) => setTimeout(r, 500)); reply = fallbackAnswer(text); }
-    setMsgs([...next, { role: "assistant", content: reply }]);
+
+    if (!reply) {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      reply = fallbackAnswer(text);
+    }
+
+    setMsgs([...nextMsgs, { role: "assistant", content: reply }]);
     setLoading(false);
+  };
+
+  const handleQuickAction = (action: string) => {
+    switch (action) {
+      case "cv":
+        window.open(profile.cvUrl, "_blank");
+        send("Je voudrais télécharger le CV de Rayen");
+        break;
+      case "contact":
+        send("Comment puis-je contacter Rayen ?");
+        break;
+      case "dates":
+        send("Quelles sont les disponibilités de Rayen ?");
+        break;
+    }
   };
 
   return (
     <>
-      <section id="agent" className="mx-auto max-w-3xl px-4 py-14">
-        <h2 className="text-2xl font-bold sm:text-3xl">Interrogez mon agent IA</h2>
-        <p className="mt-2 text-slate-600 dark:text-slate-300">RayenAI répond à vos questions à toute heure, à partir du parcours réel de Rayen.</p>
-        <div className="mt-6 rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900/60"><Chat msgs={msgs} loading={loading} send={send} h="h-80" /></div>
+      {/* Section principale sur la page */}
+      <section id="agent" className="mx-auto max-w-4xl px-4 py-24">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-10"
+        >
+          <div className="mb-4 flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700 shadow-glow-emerald">
+              <Sparkles className="h-6 w-6 text-white" />
+            </div>
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                RayenAI{" "}
+                <span className="font-serif italic text-emerald-600 dark:text-emerald-400">
+                  Assistant Carrière
+                </span>
+              </h2>
+            </div>
+          </div>
+          <p className="max-w-2xl text-lg text-slate-600 dark:text-slate-300">
+            Un concierge intelligent disponible 24/7 pour répondre à vos questions
+            sur le profil, les projets et les disponibilités de Mohamed Rayen Suissi.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+          className="glass overflow-hidden rounded-3xl shadow-soft-lg"
+        >
+          <ChatInterface
+            msgs={msgs}
+            loading={loading}
+            send={send}
+            heightClass="h-96"
+            onQuickAction={handleQuickAction}
+          />
+        </motion.div>
       </section>
-      <button onClick={() => setOpen(!open)} className="fixed bottom-5 right-5 z-30 flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-3 font-semibold text-white shadow-lg hover:bg-emerald-700" aria-expanded={open}>
-        {open ? <X className="h-5 w-5" /> : <Bot className="h-5 w-5" />}<span className="hidden sm:inline">{open ? "Fermer" : "Discuter avec l’agent de Rayen 🤖"}</span>
-      </button>
-      {open && <div className="fixed bottom-20 right-4 z-30 w-[calc(100vw-2rem)] max-w-sm rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"><Chat msgs={msgs} loading={loading} send={send} h="h-72" /></div>}
+
+      {/* Bouton flottant */}
+      <motion.button
+        initial={{ scale: 0, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ delay: 1, type: "spring", stiffness: 260, damping: 20 }}
+        onClick={() => setIsOpen(!isOpen)}
+        className="fixed bottom-6 right-6 z-40 flex items-center gap-3 rounded-full bg-gradient-to-br from-emerald-600 to-emerald-700 px-5 py-4 font-semibold text-white shadow-soft-lg transition-all hover:scale-105 hover:shadow-glow-emerald"
+        aria-expanded={isOpen}
+      >
+        {isOpen ? (
+          <X className="h-5 w-5" />
+        ) : (
+          <Bot className="h-5 w-5 animate-float" />
+        )}
+        <span className="hidden sm:inline">
+          {isOpen ? "Fermer" : "Discuter avec RayenAI"}
+        </span>
+      </motion.button>
+
+      {/* Chat flottant popup */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            transition={{ type: "spring", damping: 25, stiffness: 300 }}
+            className="fixed bottom-24 right-6 z-40 w-[calc(100vw-3rem)] max-w-md glass overflow-hidden rounded-3xl shadow-2xl"
+          >
+            <ChatInterface
+              msgs={msgs}
+              loading={loading}
+              send={send}
+              heightClass="h-80"
+              onQuickAction={handleQuickAction}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
