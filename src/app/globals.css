@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { @apply bg-slate-50 text-slate-900 antialiased dark:bg-[#0F172A] dark:text-slate-100; }
+:focus-visible { outline: 3px solid #10B981; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
