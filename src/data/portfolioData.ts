@@ -8,7 +8,9 @@ export const profile = {
   linkedin: "https://linkedin.com/in/rayen-souissi/",
   cvUrl: "/CV_Rayen_Suissi.pdf",
   location: "Limoges, France",
-  status: "Étudiant-ingénieur en informatique en double diplôme entre l’ESPRIT (Tunisie) et 3iL Limoges (diplôme prévu en 2028)",
+  // Formulation de référence, réutilisée par l'agent IA
+  school: "étudiant-ingénieur en 2e année du cycle ingénieur à 3iL Ingénieurs (Limoges), en double diplôme d’ingénieur avec ESPRIT (Tunis)",
+  status: "Étudiant-ingénieur en 2e année du cycle ingénieur à 3iL Ingénieurs Limoges, en double diplôme d’ingénieur avec ESPRIT (Tunis) — diplôme prévu en 2028",
   availability: {
     stage: { label: "Stage", date: "12 avril 2027", iso: "2027-04-12", detail: "Stage de fin d’année / technique" },
     alternance: { label: "Alternance", date: "1er septembre 2027", iso: "2027-09-01", detail: "Contrat d’apprentissage ou de professionnalisation" },
@@ -117,8 +119,8 @@ export const projects: { id: string; title: string; tag: string; domains: Domain
 ];
 
 export const education = [
-  { period: "2026 – présent", title: "Cycle ingénieur en Informatique", place: "3iL Ingénieurs, Limoges, France" },
-  { period: "2022 – présent", title: "Cycle Ingénieur en Informatique, spécialisation Cloud Computing", place: "ESPRIT, Tunis" },
+  { period: "2026 – présent", title: "Cycle ingénieur en Informatique (2e année) — double diplôme", place: "3iL Ingénieurs, Limoges, France" },
+  { period: "2022 – présent", title: "Cycle ingénieur en Informatique, spécialisation Cloud Computing — double diplôme", place: "ESPRIT, Tunis" },
   { period: "2021 – 2024", title: "Licence en Informatique de Gestion, mention Bien", place: "ESEN, Manouba" },
 ];
 export const experiences = [
