@@ -34,11 +34,13 @@ function ChatInterface({
   onQuickAction: (action: string) => void;
 }) {
   const [inputValue, setInputValue] = useState("");
-  const endRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    // Défile uniquement le conteneur des messages, jamais la page
+    const el = listRef.current;
+    if (el && msgs.length > 1) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [msgs, loading]);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -52,7 +54,7 @@ function ChatInterface({
   return (
     <div className="flex flex-col">
       {/* Messages */}
-      <div className={`${heightClass} space-y-4 overflow-y-auto p-6`} aria-live="polite">
+      <div ref={listRef} className={`${heightClass} space-y-4 overflow-y-auto p-6`} aria-live="polite">
         <AnimatePresence initial={false}>
           {msgs.map((m, i) => (
             <motion.div
@@ -113,7 +115,6 @@ function ChatInterface({
           </motion.div>
         )}
 
-        <div ref={endRef} />
       </div>
 
       {/* Quick Actions */}
