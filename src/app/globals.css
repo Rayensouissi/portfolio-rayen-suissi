@@ -14,57 +14,84 @@ html {
   }
 }
 
-/* Warm Editorial Tech Theme */
+/* Premium Blue Theme */
 body {
   @apply antialiased transition-colors duration-300;
+  background-color: #F7F9FC;
+  color: #0B1530;
 }
 
-/* Light Mode (default) - Warm & Welcoming */
-body {
-  background-color: #FAF9F6; /* Alabaster */
-  color: #111827; /* Anthracite */
-}
-
-/* Dark Mode - Deep & Sophisticated */
 .dark body {
-  background-color: #0B0F17; /* Obsidian */
-  color: #F9FAFB;
+  background-color: #060B1A;
+  color: #F1F5F9;
 }
 
-/* Subtle grain texture for organic feel */
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.02;
-  z-index: -1;
+.dark {
+  color-scheme: dark;
+}
+
+/* Section eyebrow label */
+.section-eyebrow {
+  @apply mb-3 font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400;
+}
+
+/* Gradient text for the name */
+.text-gradient {
+  background: linear-gradient(120deg, #2148D6 0%, #3563F0 45%, #5A86FB 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .text-gradient {
+  background: linear-gradient(120deg, #8DAFFF 0%, #5A86FB 50%, #BCD0FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Hero background: subtle grid + blue glow */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-image:
+    linear-gradient(to right, rgba(33, 72, 214, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(33, 72, 214, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 40%, transparent 100%);
 }
 
-/* Radial glow behind hero */
+.dark .hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(141, 175, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(141, 175, 255, 0.06) 1px, transparent 1px);
+}
+
 .hero-glow {
   position: absolute;
-  top: -10%;
+  top: -20%;
   left: 50%;
   transform: translateX(-50%);
-  width: 80%;
-  height: 60%;
-  background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+  width: 110%;
+  height: 80%;
+  background:
+    radial-gradient(ellipse 50% 50% at 30% 40%, rgba(53, 99, 240, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 75% 30%, rgba(56, 189, 248, 0.10) 0%, transparent 70%);
   pointer-events: none;
   z-index: -1;
 }
 
 .dark .hero-glow {
-  background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.12) 0%, transparent 70%);
+  background:
+    radial-gradient(ellipse 50% 50% at 30% 40%, rgba(53, 99, 240, 0.28) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 75% 30%, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
 }
 
 /* Focus states */
 :focus-visible {
-  outline: 2px solid #10B981;
+  outline: 2px solid #3563F0;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -110,21 +137,21 @@ body::before {
 
 /* Selection */
 ::selection {
-  background-color: rgba(16, 185, 129, 0.2);
+  background-color: rgba(53, 99, 240, 0.22);
   color: inherit;
 }
 
 /* Glassmorphism utility */
 .glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(15, 23, 42, 0.07);
 }
 
 .dark .glass {
-  background: rgba(30, 41, 59, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(13, 22, 50, 0.6);
+  border: 1px solid rgba(141, 175, 255, 0.1);
 }
 
 /* Hide scrollbar for horizontal scroll containers */
@@ -145,14 +172,10 @@ body::before {
   }
   
   /* Improve touch targets on mobile */
-  button, a {
+  nav button,
+  nav a,
+  form button {
     min-height: 44px;
     min-width: 44px;
-  }
-  
-  /* Better spacing for mobile */
-  section {
-    padding-left: 1rem;
-    padding-right: 1rem;
   }
 }

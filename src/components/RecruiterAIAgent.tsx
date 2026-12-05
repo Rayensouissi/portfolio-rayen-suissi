@@ -69,7 +69,7 @@ function ChatInterface({
               <div
                 className={
                   m.role === "user"
-                    ? "rounded-2xl rounded-br-md bg-gradient-to-br from-emerald-600 to-emerald-700 px-5 py-3 text-white shadow-sm"
+                    ? "rounded-2xl rounded-br-md bg-gradient-to-br from-brand-600 to-brand-700 px-5 py-3 text-white shadow-sm"
                     : "glass rounded-2xl rounded-bl-md px-5 py-3 shadow-soft"
                 }
               >
@@ -94,17 +94,17 @@ function ChatInterface({
                   <motion.div
                     animate={{ y: [0, -8, 0] }}
                     transition={{ repeat: Infinity, duration: 0.6, delay: 0 }}
-                    className="h-2 w-2 rounded-full bg-emerald-500"
+                    className="h-2 w-2 rounded-full bg-brand-500"
                   />
                   <motion.div
                     animate={{ y: [0, -8, 0] }}
                     transition={{ repeat: Infinity, duration: 0.6, delay: 0.2 }}
-                    className="h-2 w-2 rounded-full bg-emerald-500"
+                    className="h-2 w-2 rounded-full bg-brand-500"
                   />
                   <motion.div
                     animate={{ y: [0, -8, 0] }}
                     transition={{ repeat: Infinity, duration: 0.6, delay: 0.4 }}
-                    className="h-2 w-2 rounded-full bg-emerald-500"
+                    className="h-2 w-2 rounded-full bg-brand-500"
                   />
                 </div>
                 <span className="text-sm text-slate-500">RayenAI réfléchit…</span>
@@ -118,7 +118,7 @@ function ChatInterface({
 
       {/* Quick Actions */}
       {msgs.length <= 1 && (
-        <div className="border-t border-slate-200 px-6 py-4 dark:border-slate-800">
+        <div className="border-t border-slate-200 px-6 py-4 dark:border-white/10">
           <p className="mb-3 text-xs font-medium uppercase tracking-wide text-slate-500">
             Actions rapides
           </p>
@@ -127,7 +127,7 @@ function ChatInterface({
               <button
                 key={action}
                 onClick={() => onQuickAction(action)}
-                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm transition-all hover:border-emerald-500 hover:bg-emerald-500/5 dark:border-slate-700 dark:bg-slate-900/50"
+                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm transition-all hover:border-brand-500 hover:bg-brand-500/5 dark:border-white/10 dark:bg-white/5"
               >
                 <Icon className="h-4 w-4" />
                 {label}
@@ -138,13 +138,13 @@ function ChatInterface({
       )}
 
       {/* Suggestions horizontales scrollables */}
-      <div className="border-t border-slate-200 px-6 py-4 dark:border-slate-800">
+      <div className="border-t border-slate-200 px-6 py-4 dark:border-white/10">
         <div className="no-scrollbar -mx-2 flex gap-2 overflow-x-auto px-2">
           {SUGGESTIONS.map((suggestion) => (
             <button
               key={suggestion}
               onClick={() => send(suggestion)}
-              className="shrink-0 rounded-full border border-slate-300 bg-white px-4 py-2 text-left text-sm transition-all hover:border-emerald-500 hover:bg-emerald-500/5 dark:border-slate-700 dark:bg-slate-900/50"
+              className="shrink-0 rounded-full border border-slate-300 bg-white px-4 py-2 text-left text-sm transition-all hover:border-brand-500 hover:bg-brand-500/5 dark:border-white/10 dark:bg-white/5"
             >
               {suggestion}
             </button>
@@ -155,7 +155,7 @@ function ChatInterface({
       {/* Input */}
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-3 border-t border-slate-200 px-6 py-4 dark:border-slate-800"
+        className="flex items-center gap-3 border-t border-slate-200 px-6 py-4 dark:border-white/10"
       >
         <input
           ref={inputRef}
@@ -169,7 +169,7 @@ function ChatInterface({
           type="submit"
           aria-label="Envoyer"
           disabled={!inputValue.trim()}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-600 text-white shadow-sm transition-all hover:bg-emerald-700 hover:shadow-glow-emerald disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white shadow-sm transition-all hover:bg-brand-700 hover:shadow-glow disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Send className="h-4 w-4" />
         </button>
@@ -238,14 +238,15 @@ export default function RecruiterAIAgent() {
           viewport={{ once: true }}
           className="mb-10"
         >
+          <p className="section-eyebrow">04 — Assistant IA</p>
           <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700 shadow-glow-emerald">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-700 shadow-glow">
               <Sparkles className="h-6 w-6 text-white" />
             </div>
             <div>
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
                 RayenAI{" "}
-                <span className="font-serif italic text-emerald-600 dark:text-emerald-400">
+                <span className="font-serif italic text-brand-600 dark:text-brand-400">
                   Assistant Carrière
                 </span>
               </h2>
@@ -280,7 +281,7 @@ export default function RecruiterAIAgent() {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 1, type: "spring", stiffness: 260, damping: 20 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-3 rounded-full bg-gradient-to-br from-emerald-600 to-emerald-700 px-5 py-4 font-semibold text-white shadow-soft-lg transition-all hover:scale-105 hover:shadow-glow-emerald"
+        className="fixed bottom-6 right-6 z-40 flex items-center gap-3 rounded-full bg-gradient-to-br from-brand-600 to-brand-700 px-5 py-4 font-semibold text-white shadow-soft-lg transition-all hover:scale-105 hover:shadow-glow"
         aria-expanded={isOpen}
       >
         {isOpen ? (

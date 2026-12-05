@@ -11,20 +11,26 @@ const config: Config = {
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
-        // Warm Editorial Tech Palette
-        alabaster: "#FAF9F6",
-        anthracite: "#111827",
-        obsidian: "#0B0F17",
-        slate: {
-          glass: "rgba(30, 41, 59, 0.45)",
+        // Premium Blue Palette
+        alabaster: "#F7F9FC",
+        anthracite: "#0B1530",
+        obsidian: "#060B1A",
+        navy: {
+          900: "#0A1330",
+          950: "#060B1A",
         },
-        emerald: {
-          sage: "#059669",
-          soft: "#10B981",
-        },
-        amber: {
-          warm: "#D97706",
-          glow: "#FEF3C7",
+        brand: {
+          50: "#EEF4FF",
+          100: "#DCE7FF",
+          200: "#BCD0FF",
+          300: "#8DAFFF",
+          400: "#5A86FB",
+          500: "#3563F0",
+          600: "#2148D6",
+          700: "#1B39AD",
+          800: "#1C3389",
+          900: "#1C2F6D",
+          950: "#121C42",
         },
       },
       animation: {
@@ -47,7 +53,8 @@ const config: Config = {
       boxShadow: {
         "soft": "0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06)",
         "soft-lg": "0 8px 24px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04)",
-        "glow-emerald": "0 0 20px rgba(16, 185, 129, 0.15)",
+        "glow": "0 0 24px rgba(53, 99, 240, 0.25)",
+        "glow-lg": "0 10px 40px -10px rgba(33, 72, 214, 0.45)",
       },
     },
   },

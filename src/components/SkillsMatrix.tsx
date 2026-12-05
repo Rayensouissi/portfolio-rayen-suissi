@@ -14,10 +14,10 @@ import {
 type SortMode = "mastery" | "domain";
 
 const colorMap = {
-  emerald: "border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-  blue: "border-blue-500 bg-blue-500/10 text-blue-700 dark:text-blue-400",
-  violet: "border-violet-500 bg-violet-500/10 text-violet-700 dark:text-violet-400",
-  amber: "border-amber-500 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+  emerald: "border-brand-500/40 bg-brand-500/[0.07] text-brand-800 dark:border-brand-400/40 dark:text-brand-200",
+  blue: "border-sky-500/40 bg-sky-500/[0.07] text-sky-800 dark:border-sky-400/40 dark:text-sky-200",
+  violet: "border-indigo-500/40 bg-indigo-500/[0.07] text-indigo-800 dark:border-indigo-400/40 dark:text-indigo-200",
+  amber: "border-slate-400/50 bg-slate-500/[0.06] text-slate-700 dark:border-slate-500/50 dark:text-slate-200",
 };
 
 export default function SkillsMatrix({ focus }: { focus: Focus }) {
@@ -61,26 +61,29 @@ export default function SkillsMatrix({ focus }: { focus: Focus }) {
   }, [filteredSkills]);
 
   return (
-    <section id="competences" className="mx-auto max-w-6xl px-4 py-14">
+    <section id="competences" className="mx-auto max-w-6xl px-4 py-24">
       {/* En-tête */}
-      <div className="mb-8">
-        <h2 className="text-2xl font-bold sm:text-3xl">Compétences par niveau de maîtrise</h2>
-        <p className="mt-2 text-slate-600 dark:text-slate-300">
-          Technologies classées par ordre de maîtrise croissant, avec preuve concrète d'usage.
+      <div className="mb-10">
+        <p className="section-eyebrow">01 — Expertise</p>
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          Compétences <span className="font-serif italic text-brand-600 dark:text-brand-400">techniques</span>
+        </h2>
+        <p className="mt-3 max-w-2xl text-lg text-slate-600 dark:text-slate-300">
+          Technologies classées par niveau de maîtrise, chacune appuyée par une preuve concrète d'usage.
         </p>
       </div>
 
       {/* Filtres et tri */}
       <div className="mb-6 flex flex-wrap gap-3">
         {/* Boutons de tri */}
-        <div className="flex gap-2 rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-900">
+        <div className="flex gap-2 rounded-xl border border-slate-200 bg-white p-1 dark:border-white/10 dark:bg-navy-900">
           <button
             onClick={() => setSortMode("mastery")}
             className={clsx(
               "rounded-lg px-4 py-2 text-sm font-medium transition",
               sortMode === "mastery"
-                ? "bg-emerald-500 text-white"
-                : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                ? "bg-brand-600 text-white shadow-sm"
+                : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10"
             )}
           >
             Par maîtrise
@@ -90,8 +93,8 @@ export default function SkillsMatrix({ focus }: { focus: Focus }) {
             className={clsx(
               "rounded-lg px-4 py-2 text-sm font-medium transition",
               sortMode === "domain"
-                ? "bg-emerald-500 text-white"
-                : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                ? "bg-brand-600 text-white shadow-sm"
+                : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10"
             )}
           >
             Par domaine
@@ -105,8 +108,8 @@ export default function SkillsMatrix({ focus }: { focus: Focus }) {
             className={clsx(
               "rounded-lg px-3 py-2 text-sm font-medium transition",
               filterDomain === "all"
-                ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900"
-                : "border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                ? "bg-anthracite text-white dark:bg-white dark:text-anthracite"
+                : "border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 dark:border-white/10 dark:bg-navy-900 dark:text-slate-300 dark:hover:bg-white/5"
             )}
           >
             Toutes
@@ -118,8 +121,8 @@ export default function SkillsMatrix({ focus }: { focus: Focus }) {
               className={clsx(
                 "rounded-lg px-3 py-2 text-sm font-medium transition",
                 filterDomain === domain.id
-                  ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900"
-                  : "border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                  ? "bg-anthracite text-white dark:bg-white dark:text-anthracite"
+                  : "border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 dark:border-white/10 dark:bg-navy-900 dark:text-slate-300 dark:hover:bg-white/5"
               )}
             >
               {domain.icon} {domain.label}
@@ -146,10 +149,10 @@ export default function SkillsMatrix({ focus }: { focus: Focus }) {
               {/* En-tête du niveau */}
               <div className="flex items-center gap-3">
                 <div className={clsx(
-                  "flex items-center gap-2 rounded-full border-2 px-4 py-1.5 text-sm font-bold",
+                  "flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold",
                   colorMap[levelData.color as keyof typeof colorMap]
                 )}>
-                  <span className="text-lg">●</span>
+                  <span className="h-2 w-2 rounded-full bg-current" />
                   <span>{levelData.label}</span>
                 </div>
                 <span className="text-sm text-slate-500 dark:text-slate-400">
@@ -172,7 +175,7 @@ export default function SkillsMatrix({ focus }: { focus: Focus }) {
                       exit={{ opacity: 0, scale: 0.9 }}
                       transition={{ duration: 0.2 }}
                       className={clsx(
-                        "group relative overflow-hidden rounded-xl border-2 p-4 transition-all hover:shadow-lg",
+                        "group relative overflow-hidden rounded-2xl border p-5 transition-all hover:-translate-y-0.5 hover:shadow-soft-lg",
                         colorMap[levelData.color as keyof typeof colorMap]
                       )}
                     >
@@ -215,7 +218,7 @@ export default function SkillsMatrix({ focus }: { focus: Focus }) {
 
       {/* Message si aucun résultat */}
       {filteredSkills.length === 0 && (
-        <div className="rounded-xl border-2 border-dashed border-slate-300 p-8 text-center dark:border-slate-700">
+        <div className="rounded-xl border-2 border-dashed border-slate-300 p-8 text-center dark:border-white/10">
           <p className="text-slate-500 dark:text-slate-400">
             Aucune compétence trouvée pour ce filtre.
           </p>

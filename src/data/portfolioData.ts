@@ -7,7 +7,7 @@ export const profile = {
   email: "mohamedrayensuissi@outlook.com",
   linkedin: "https://linkedin.com/in/rayen-souissi/",
   cvUrl: "/CV_Rayen_Suissi.pdf",
-  location: "Limoges, France ",
+  location: "Limoges, France",
   status: "Étudiant-ingénieur en informatique en double diplôme entre l’ESPRIT (Tunisie) et 3iL Limoges (diplôme prévu en 2028)",
   availability: {
     stage: { label: "Stage", date: "12 avril 2027", iso: "2027-04-12", detail: "Stage de fin d’année / technique" },
@@ -16,11 +16,11 @@ export const profile = {
 };
 
 export const focuses: Record<Focus, { label: string; title: string; pitch: string; skills: string[]; pillars: string[]; projects: string[] }> = {
-  global: { label: "Vue Globale (360°)", title: "Ingénieur logiciel polyvalent, du code au déploiement sécurisé", pitch: "Full-Stack, Cloud, DevOps et QA : Rayen maîtrise la chaîne complète, de l’API Spring Boot au cluster Kubernetes, avec des tests automatisés pour la fiabiliser.", skills: ["Spring Boot", "Angular", "Kubernetes", "GitHub Actions", "Playwright"], pillars: ["fullstack", "cloud", "devops", "qa"], projects: ["fallahsmart", "talabatn", "terranav", "callverse"] },
-  fullstack: { label: "💻 Full-Stack", title: "Développeur Full-Stack Java, Angular, React et Node.js", pitch: "API REST sécurisées avec Spring Boot, interfaces Angular et React, stack MERN : Rayen livre des applications complètes et modulaires.", skills: ["Java", "Spring Boot", "Angular", "React.js", "TypeScript", "MySQL"], pillars: ["fullstack"], projects: ["fallahsmart", "callverse", "terranav", "talabatn"] },
-  cloud: { label: "☁️ Cloud & DevOps", title: "Cloud & DevOps : des microservices orchestrés sous Kubernetes", pitch: "Spécialisé Cloud Computing à ESPRIT, Rayen a déployé une architecture microservices sur OpenStack et Kubernetes et automatise avec GitHub Actions et Jenkins.", skills: ["Kubernetes", "OpenStack", "Helm", "Docker", "GitHub Actions", "Jenkins"], pillars: ["cloud", "devops"], projects: ["fallahsmart", "talabatn", "callverse", "terranav"] },
-  qa: { label: "🧪 QA & Tests", title: "QA et automatisation : un agent qui teste et audite pour vous", pitch: "Rayen a conçu un agent E2E et d’audit OWASP entièrement automatisé avec Playwright pour valider des plateformes web en production.", skills: ["Playwright", "Tests E2E", "OWASP", "Jasmine", "Karma"], pillars: ["qa"], projects: ["talabatn", "fallahsmart", "callverse", "terranav"] },
-  ai: { label: "🔗 Blockchain / IA", title: "Blockchain et IA : de Hedera aux LLM locaux", pitch: "Certifié Hedera (HCDA), Rayen intègre aussi l’IA dans des applications réelles : vérification automatique de virements, Ollama et LLM.", skills: ["Hedera HCDA", "Ollama", "Intégration LLM", "Python"], pillars: ["qa"], projects: ["fallahsmart", "talabatn", "callverse", "terranav"] },
+  global: { label: "Vue globale", title: "Ingénieur logiciel polyvalent, du code au déploiement sécurisé", pitch: "Full-Stack, Cloud, DevOps et QA : Rayen maîtrise la chaîne complète, de l’API Spring Boot au cluster Kubernetes, avec des tests automatisés pour la fiabiliser.", skills: ["Spring Boot", "Angular", "Kubernetes", "GitHub Actions", "Playwright"], pillars: ["fullstack", "cloud", "devops", "qa"], projects: ["fallahsmart", "talabatn", "terranav", "callverse"] },
+  fullstack: { label: "Full-Stack", title: "Développeur Full-Stack Java, Angular, React et Node.js", pitch: "API REST sécurisées avec Spring Boot, interfaces Angular et React, stack MERN : Rayen livre des applications complètes et modulaires.", skills: ["Java", "Spring Boot", "Angular", "React.js", "TypeScript", "MySQL"], pillars: ["fullstack"], projects: ["fallahsmart", "callverse", "terranav", "talabatn"] },
+  cloud: { label: "Cloud & DevOps", title: "Cloud & DevOps : des microservices orchestrés sous Kubernetes", pitch: "Spécialisé Cloud Computing à ESPRIT, Rayen a déployé une architecture microservices sur OpenStack et Kubernetes et automatise avec GitHub Actions et Jenkins.", skills: ["Kubernetes", "OpenStack", "Helm", "Docker", "GitHub Actions", "Jenkins"], pillars: ["cloud", "devops"], projects: ["fallahsmart", "talabatn", "callverse", "terranav"] },
+  qa: { label: "QA & Tests", title: "QA et automatisation : un agent qui teste et audite pour vous", pitch: "Rayen a conçu un agent E2E et d’audit OWASP entièrement automatisé avec Playwright pour valider des plateformes web en production.", skills: ["Playwright", "Tests E2E", "OWASP", "Jasmine", "Karma"], pillars: ["qa"], projects: ["talabatn", "fallahsmart", "callverse", "terranav"] },
+  ai: { label: "Blockchain & IA", title: "Blockchain et IA : de Hedera aux LLM locaux", pitch: "Certifié Hedera (HCDA), Rayen intègre aussi l’IA dans des applications réelles : vérification automatique de virements, Ollama et LLM.", skills: ["Hedera HCDA", "Ollama", "Intégration LLM", "Python"], pillars: ["qa"], projects: ["fallahsmart", "talabatn", "callverse", "terranav"] },
 };
 
 export type MasteryLevel = "core" | "advanced" | "solid" | "emerging";
