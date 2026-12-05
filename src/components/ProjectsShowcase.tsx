@@ -35,8 +35,9 @@ export default function ProjectsShowcase({ focus }: { focus: Focus }) {
         viewport={{ once: true }}
         className="mb-10"
       >
+        <p className="section-eyebrow">02 — Réalisations</p>
         <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Projets <span className="font-serif italic text-emerald-600 dark:text-emerald-400">sélectionnés</span>
+          Projets <span className="font-serif italic text-brand-600 dark:text-brand-400">sélectionnés</span>
         </h2>
         <p className="mt-3 max-w-2xl text-lg text-slate-600 dark:text-slate-300">
           Applications complètes, de l'architecture au déploiement cloud
@@ -45,7 +46,7 @@ export default function ProjectsShowcase({ focus }: { focus: Focus }) {
 
       {/* Filtres avec indicateur glissant */}
       <div
-        className="mb-8 inline-flex flex-wrap gap-2 rounded-full bg-white/50 p-1.5 shadow-soft backdrop-blur-sm dark:bg-slate-900/50"
+        className="mb-8 inline-flex flex-wrap gap-2 rounded-full bg-white/50 p-1.5 shadow-soft backdrop-blur-sm dark:bg-white/5"
         role="group"
         aria-label="Filtrer les projets"
       >
@@ -59,14 +60,14 @@ export default function ProjectsShowcase({ focus }: { focus: Focus }) {
               ${
                 filter === value
                   ? "text-white"
-                  : "text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
+                  : "text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400"
               }
             `}
           >
             {filter === value && (
               <motion.div
                 layoutId="activeFilter"
-                className="absolute inset-0 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600"
+                className="absolute inset-0 rounded-full bg-gradient-to-br from-brand-500 to-brand-600"
                 transition={{
                   type: "spring",
                   stiffness: 350,
@@ -109,7 +110,7 @@ export default function ProjectsShowcase({ focus }: { focus: Focus }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSel(null)}
-              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+              className="fixed inset-0 z-40 bg-navy-950/70 backdrop-blur-sm"
             />
 
             {/* Drawer */}
@@ -118,11 +119,11 @@ export default function ProjectsShowcase({ focus }: { focus: Focus }) {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed right-0 top-0 z-50 h-full w-full max-w-2xl overflow-y-auto bg-white shadow-2xl dark:bg-obsidian"
+              className="fixed right-0 top-0 z-50 h-full w-full max-w-2xl overflow-y-auto bg-white shadow-2xl dark:bg-navy-950"
             >
-              <div className="sticky top-0 z-10 glass flex items-center justify-between border-b border-slate-200 p-6 dark:border-slate-800">
+              <div className="sticky top-0 z-10 glass flex items-center justify-between border-b border-slate-200 p-6 dark:border-white/10">
                 <div>
-                  <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
+                  <p className="text-sm font-medium text-brand-600 dark:text-brand-400">
                     {cur.tag}
                   </p>
                   <h3 className="text-2xl font-bold">{cur.title}</h3>
@@ -130,7 +131,7 @@ export default function ProjectsShowcase({ focus }: { focus: Focus }) {
                 <button
                   onClick={() => setSel(null)}
                   aria-label="Fermer"
-                  className="rounded-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="rounded-full p-2 hover:bg-slate-100 dark:hover:bg-white/10"
                 >
                   <X className="h-6 w-6" />
                 </button>
@@ -156,7 +157,7 @@ export default function ProjectsShowcase({ focus }: { focus: Focus }) {
                     {cur.stack.map((s) => (
                       <span
                         key={s}
-                        className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 font-mono text-sm font-medium text-emerald-700 dark:text-emerald-300"
+                        className="rounded-lg border border-brand-500/20 bg-brand-500/10 px-3 py-1.5 font-mono text-sm font-medium text-brand-700 dark:text-brand-300"
                       >
                         {s}
                       </span>
@@ -248,14 +249,14 @@ function ProjectCard({
         <motion.div
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           style={{
-            background: `radial-gradient(circle 200px at ${mousePosition.x}px ${mousePosition.y}px, rgba(16, 185, 129, 0.1), transparent)`,
+            background: `radial-gradient(circle 200px at ${mousePosition.x}px ${mousePosition.y}px, rgba(53, 99, 240, 0.12), transparent)`,
           }}
         />
       )}
 
       {/* Contenu */}
       <div className="relative z-10">
-        <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
+        <p className="text-sm font-medium text-brand-600 dark:text-brand-400">
           {project.tag}
         </p>
         <h3 className="mt-2 text-xl font-bold leading-tight tracking-tight">
@@ -270,20 +271,20 @@ function ProjectCard({
           {project.stack.slice(0, 4).map((s) => (
             <span
               key={s}
-              className="rounded-md bg-slate-100 px-2 py-1 font-mono text-xs dark:bg-slate-800"
+              className="rounded-md bg-slate-100 px-2 py-1 font-mono text-xs dark:bg-white/10"
             >
               {s}
             </span>
           ))}
           {project.stack.length > 4 && (
-            <span className="rounded-md bg-slate-100 px-2 py-1 font-mono text-xs dark:bg-slate-800">
+            <span className="rounded-md bg-slate-100 px-2 py-1 font-mono text-xs dark:bg-white/10">
               +{project.stack.length - 4}
             </span>
           )}
         </div>
 
         {/* Lien "Voir plus" */}
-        <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+        <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400">
           <span>Voir le détail</span>
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </div>

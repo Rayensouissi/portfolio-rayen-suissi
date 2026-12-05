@@ -41,7 +41,7 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
       setActiveSection(current || "");
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -52,15 +52,6 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
       localStorage.setItem("theme", dark ? "dark" : "light");
     } catch {}
   };
-
-  useEffect(() => {
-    try {
-      const savedTheme = localStorage.getItem("theme");
-      if (!savedTheme || savedTheme === "light") {
-        document.documentElement.classList.remove("dark");
-      }
-    } catch {}
-  }, []);
 
   const handleLinkClick = () => {
     setMobileMenuOpen(false);
@@ -81,17 +72,19 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
         >
           <div className="flex items-center gap-2 md:gap-6">
             {/* Monogram */}
-            <a
-              href="#top"
-              className="flex h-8 w-8 md:h-9 md:w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 text-xs md:text-sm font-bold text-white shadow-sm transition-transform hover:scale-105"
-            >
-              MRS
+            <a href="#top" className="flex shrink-0 items-center gap-2.5" aria-label="Retour en haut">
+              <span className="flex h-8 w-8 md:h-9 md:w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-[11px] md:text-xs font-bold tracking-wide text-white shadow-glow transition-transform hover:scale-105">
+                MRS
+              </span>
+              <span className="hidden text-sm font-semibold tracking-tight text-anthracite dark:text-white lg:inline">
+                Rayen Suissi
+              </span>
             </a>
 
             {/* Badge de disponibilité */}
             {badge && (
-              <div className="hidden items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 sm:flex">
-                <span className="h-2 w-2 animate-pulse-soft rounded-full bg-emerald-500" />
+              <div className="hidden items-center gap-2 rounded-full bg-brand-500/10 px-3 py-1.5 text-xs font-medium text-brand-700 dark:text-brand-400 sm:flex">
+                <span className="h-2 w-2 animate-pulse-soft rounded-full bg-brand-500" />
                 {badge}
               </div>
             )}
@@ -108,8 +101,8 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
                       relative px-3 py-1.5 text-sm font-medium transition-colors
                       ${
                         isActive
-                          ? "text-emerald-700 dark:text-emerald-400"
-                          : "text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
+                          ? "text-brand-700 dark:text-brand-400"
+                          : "text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400"
                       }
                     `}
                   >
@@ -117,7 +110,7 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
                     {isActive && (
                       <motion.div
                         layoutId="activeNav"
-                        className="absolute inset-0 -z-10 rounded-full bg-emerald-500/10"
+                        className="absolute inset-0 -z-10 rounded-full bg-brand-500/10"
                         transition={{
                           type: "spring",
                           stiffness: 380,
@@ -133,7 +126,7 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="ml-auto rounded-full p-2 text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 md:hidden"
+              className="ml-auto rounded-full p-2 text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10 md:hidden"
               aria-label="Menu"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -143,7 +136,7 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
             <button
               onClick={toggleTheme}
               aria-label="Changer de thème"
-              className="rounded-full p-2 text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-full p-2 text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10"
             >
               <Sun className="hidden h-4 w-4 dark:block" />
               <Moon className="h-4 w-4 dark:hidden" />
@@ -152,7 +145,7 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
             {/* Contact CTA Desktop */}
             <button
               onClick={onContact}
-              className="hidden md:flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-emerald-700 hover:shadow-glow-emerald"
+              className="hidden md:flex items-center gap-2 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-brand-700 hover:shadow-glow"
             >
               <Mail className="h-4 w-4" />
               <span className="hidden sm:inline">Contact</span>
@@ -177,7 +170,7 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
                     key={hash}
                     href={hash}
                     onClick={handleLinkClick}
-                    className="rounded-lg px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-emerald-500/10 hover:text-emerald-600 dark:text-slate-200 dark:hover:text-emerald-400"
+                    className="rounded-lg px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-brand-500/10 hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400"
                   >
                     {label}
                   </a>
@@ -187,7 +180,7 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
                     onContact();
                     handleLinkClick();
                   }}
-                  className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+                  className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
                 >
                   <Mail className="h-4 w-4" />
                   <span>Me contacter</span>

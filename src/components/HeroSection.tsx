@@ -1,7 +1,18 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarClock, Download, MapPin, Sparkles } from "lucide-react";
-import { focuses, profile, type Contract, type Focus } from "@/data/portfolioData";
+import {
+  ArrowDown,
+  ArrowRight,
+  Award,
+  CalendarClock,
+  Download,
+  GraduationCap,
+  Layers,
+  Linkedin,
+  Mail,
+  MapPin,
+} from "lucide-react";
+import { focuses, profile, projects, type Contract, type Focus } from "@/data/portfolioData";
 
 type Props = {
   focus: Focus;
@@ -11,217 +22,222 @@ type Props = {
   onContact: () => void;
 };
 
-export default function HeroSection({
-  focus,
-  setFocus,
-  contract,
-  setContract,
-  onContact,
-}: Props) {
+const stats = [
+  { icon: Layers, value: `${projects.length}+`, label: "Projets livrés" },
+  { icon: GraduationCap, value: "2", label: "Diplômes d'ingénieur" },
+  { icon: Award, value: "HCDA", label: "Certifié Hedera" },
+];
+
+export default function HeroSection({ focus, setFocus, contract, setContract, onContact }: Props) {
   const f = focuses[focus];
   const a = profile.availability[contract];
 
   return (
-    <section id="top" className="relative mx-auto max-w-6xl px-4 pb-16 pt-20 sm:pb-24 sm:pt-32 md:pt-40">
-      {/* Halo lumineux subtil */}
-      <div className="hero-glow" />
+    <section
+      id="top"
+      className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-16 pt-24 sm:pt-28"
+    >
+      {/* Décor de fond */}
+      <div className="hero-grid" aria-hidden />
+      <div className="hero-glow" aria-hidden />
 
-      {/* Badges de disponibilité avec pulsation douce */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="mb-6 flex flex-wrap gap-2 sm:mb-8 sm:gap-3"
-      >
-        <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-700 backdrop-blur-sm dark:text-emerald-400 sm:px-4 sm:py-2 sm:text-sm">
-          <span className="h-2 w-2 animate-pulse-soft rounded-full bg-emerald-500 shadow-glow-emerald sm:h-2.5 sm:w-2.5" />
-          <span className="text-xs sm:text-sm">
-            Stage dès le {profile.availability.stage.date}
-          </span>
-        </div>
-        <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-700 backdrop-blur-sm dark:text-amber-400 sm:px-4 sm:py-2 sm:text-sm">
-          <span className="h-2 w-2 animate-pulse-soft rounded-full bg-amber-500 sm:h-2.5 sm:w-2.5" />
-          <span className="text-xs sm:text-sm">
-            Alternance dès le {profile.availability.alternance.date}
-          </span>
-        </div>
-      </motion.div>
-
-      {/* Nom avec typographie éditoriale */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.2 }}
-        className="text-xs font-mono tracking-wide text-slate-500 dark:text-slate-400 sm:text-sm"
-      >
-        Mohamed Rayen Suissi
-      </motion.p>
-
-      {/* Sélecteur de profil RH avec indicateur glissant */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-        role="group"
-        aria-label="Choisissez votre besoin"
-        className="my-4 inline-flex w-full flex-wrap gap-2 overflow-x-auto rounded-2xl bg-white/50 p-1.5 shadow-soft backdrop-blur-sm dark:bg-slate-900/50 sm:my-6 sm:w-auto sm:rounded-full"
-      >
-        {(Object.keys(focuses) as Focus[]).map((k) => (
-          <button
-            key={k}
-            onClick={() => setFocus(k)}
-            aria-pressed={focus === k}
-            className={`
-              relative shrink-0 rounded-full px-3 py-2 text-xs font-semibold transition-colors sm:px-5 sm:py-2.5 sm:text-sm
-              ${
-                focus === k
-                  ? "text-white"
-                  : "text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
-              }
-            `}
-          >
-            {focus === k && (
-              <motion.div
-                layoutId="activeFocus"
-                className="absolute inset-0 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-glow-emerald"
-                transition={{
-                  type: "spring",
-                  stiffness: 350,
-                  damping: 30,
-                }}
-              />
-            )}
-            <span className="relative z-10">{focuses[k].label}</span>
-          </button>
-        ))}
-      </motion.div>
-
-      {/* Contenu principal avec transition fluide */}
-      <div className="mt-12 grid gap-12 lg:grid-cols-[1.5fr_1fr]">
-        {/* Colonne gauche : Titre, pitch, compétences */}
-        <div className="min-h-[20rem]" aria-live="polite">
-          <AnimatePresence mode="wait">
+      <div className="mx-auto w-full max-w-6xl px-4">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
+          {/* Colonne gauche */}
+          <div>
             <motion.div
-              key={focus}
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-white/70 px-3 py-1.5 text-xs font-medium text-brand-800 shadow-soft backdrop-blur dark:border-brand-400/20 dark:bg-white/5 dark:text-brand-200 sm:text-sm"
             >
-              {/* Titre principal avec accent serif sur un mot */}
-              <h1 className="text-2xl font-bold leading-tight tracking-tight text-anthracite dark:text-white sm:text-4xl md:text-5xl lg:text-6xl">
-                {f.title.split(" ").map((word, i) =>
-                  i === 0 ? (
-                    <span key={i} className="font-serif italic text-emerald-600 dark:text-emerald-400">
-                      {word}{" "}
-                    </span>
-                  ) : (
-                    <span key={i}>{word} </span>
-                  )
-                )}
-              </h1>
-
-              {/* Pitch avec espacement généreux */}
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-                {f.pitch}
-              </p>
-
-              {/* Compétences clés */}
-              <div className="mt-8 flex flex-wrap gap-2.5">
-                {f.skills.map((s) => (
-                  <motion.span
-                    key={s}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.1 }}
-                    className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs font-medium text-emerald-700 backdrop-blur-sm dark:text-emerald-300"
-                  >
-                    {s}
-                  </motion.span>
-                ))}
-              </div>
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
+              </span>
+              Ouvert aux opportunités · Stage avril 2027 · Alternance sept. 2027
             </motion.div>
-          </AnimatePresence>
 
-          {/* Localisation et statut */}
-          <div className="mt-10 space-y-2">
-            <p className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
-              <MapPin className="h-4 w-4" />
-              {profile.location}
-            </p>
-            <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-              {profile.status}
-            </p>
-          </div>
-        </div>
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.05 }}
+              className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-anthracite dark:text-white sm:text-5xl lg:text-6xl"
+            >
+              Mohamed Rayen
+              <br />
+              <span className="text-gradient">Suissi</span>
+            </motion.h1>
 
-        {/* Colonne droite : Carte de disponibilité */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.4 }}
-          className="glass rounded-3xl p-8 shadow-soft-lg"
-        >
-          <h2 className="flex items-center gap-2 text-lg font-semibold">
-            <CalendarClock className="h-5 w-5 text-emerald-600" />
-            Quel type de contrat ?
-          </h2>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.15 }}
+              className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 sm:text-sm"
+            >
+              Ingénieur logiciel · Full-Stack · Cloud · DevOps · QA
+            </motion.p>
 
-          {/* Sélecteur de contrat */}
-          <div
-            className="mt-5 grid grid-cols-2 gap-3"
-            role="group"
-            aria-label="Type de contrat"
-          >
-            {(["stage", "alternance"] as Contract[]).map((c) => (
+            {/* Contenu adapté au besoin */}
+            <div className="mt-6 min-h-[9.5rem] sm:min-h-[8rem]" aria-live="polite">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={focus}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
+                >
+                  <p className="text-lg font-semibold leading-snug text-anthracite dark:text-slate-100 sm:text-xl">
+                    {f.title}
+                  </p>
+                  <p className="mt-2 max-w-xl leading-relaxed text-slate-600 dark:text-slate-300">
+                    {f.pitch}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {f.skills.map((s) => (
+                      <span
+                        key={s}
+                        className="rounded-md border border-brand-500/15 bg-brand-500/[0.06] px-2.5 py-1 font-mono text-xs font-medium text-brand-800 dark:border-brand-400/20 dark:text-brand-200"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* CTA */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 }}
+              className="mt-8 flex flex-col gap-3 sm:flex-row"
+            >
               <button
-                key={c}
-                aria-pressed={contract === c}
-                onClick={() => setContract(c)}
-                className={`
-                  rounded-xl border-2 px-4 py-3 text-sm font-semibold transition-all
-                  ${
-                    contract === c
-                      ? "border-emerald-600 bg-emerald-500/10 text-emerald-700 shadow-sm dark:text-emerald-300"
-                      : "border-slate-200 bg-white hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-800/50"
-                  }
-                `}
+                onClick={onContact}
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 px-6 py-3.5 font-semibold text-white shadow-glow-lg transition-all hover:-translate-y-0.5 hover:from-brand-600 hover:to-brand-800"
               >
-                {profile.availability[c].label}
+                Planifier un entretien
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </button>
-            ))}
+              <a
+                href={profile.cvUrl}
+                download
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-6 py-3.5 font-semibold text-anthracite backdrop-blur transition-all hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-700 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-brand-400 dark:hover:text-brand-200"
+              >
+                <Download className="h-4 w-4" />
+                Télécharger le CV
+              </a>
+            </motion.div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-4 w-4" />
+                {profile.location}
+              </span>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-600 dark:hover:text-brand-300"
+              >
+                <Linkedin className="h-4 w-4" />
+                LinkedIn
+              </a>
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-600 dark:hover:text-brand-300"
+              >
+                <Mail className="h-4 w-4" />
+                E-mail
+              </a>
+            </div>
           </div>
 
-          {/* Date et détails */}
-          <div className="mt-6 space-y-2">
-            <p className="text-3xl font-bold tracking-tight text-anthracite dark:text-white">
+          {/* Colonne droite : carte recruteur */}
+          <motion.aside
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="glass relative rounded-3xl p-6 shadow-soft-lg sm:p-8"
+          >
+            <div className="absolute inset-x-8 -top-px h-px bg-gradient-to-r from-transparent via-brand-500/70 to-transparent" />
+
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400">
+              Vous recrutez un profil
+            </p>
+            <div role="group" aria-label="Profil recherché" className="mt-3 flex flex-wrap gap-1.5">
+              {(Object.keys(focuses) as Focus[]).map((k) => (
+                <button
+                  key={k}
+                  onClick={() => setFocus(k)}
+                  aria-pressed={focus === k}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all sm:text-sm ${
+                    focus === k
+                      ? "bg-brand-600 text-white shadow-sm"
+                      : "bg-slate-100 text-slate-600 hover:bg-brand-50 hover:text-brand-700 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                  }`}
+                >
+                  {focuses[k].label}
+                </button>
+              ))}
+            </div>
+
+            <div className="my-6 h-px bg-slate-200 dark:bg-white/10" />
+
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400">
+              <CalendarClock className="h-4 w-4 text-brand-600 dark:text-brand-400" />
+              Type de contrat
+            </p>
+            <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1 dark:bg-white/5" role="group" aria-label="Type de contrat">
+              {(["stage", "alternance"] as Contract[]).map((c) => (
+                <button
+                  key={c}
+                  aria-pressed={contract === c}
+                  onClick={() => setContract(c)}
+                  className={`relative rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+                    contract === c ? "text-brand-700 dark:text-white" : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
+                  }`}
+                >
+                  {contract === c && (
+                    <motion.span
+                      layoutId="contractPill"
+                      className="absolute inset-0 rounded-lg bg-white shadow-soft dark:bg-brand-600"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                  <span className="relative">{profile.availability[c].label}</span>
+                </button>
+              ))}
+            </div>
+
+            <p className="mt-5 text-3xl font-bold tracking-tight text-anthracite dark:text-white">
               Dès le {a.date}
             </p>
-            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              {a.detail}
-            </p>
-          </div>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{a.detail}</p>
 
-          {/* Actions */}
-          <div className="mt-8 space-y-3">
-            <a
-              href={profile.cvUrl}
-              download
-              className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-700 px-5 py-3 font-semibold text-white shadow-sm transition-all hover:shadow-glow-emerald"
-            >
-              <Download className="h-4 w-4" />
-              Télécharger le CV (PDF)
-            </a>
-            <button
-              onClick={onContact}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-emerald-600 px-5 py-3 font-semibold text-emerald-700 transition-all hover:bg-emerald-500/10 dark:text-emerald-400"
-            >
-              <Sparkles className="h-4 w-4" />
-              Planifier un entretien de 15 min
-            </button>
-          </div>
-        </motion.div>
+            <div className="mt-6 grid grid-cols-3 gap-3 border-t border-slate-200 pt-6 dark:border-white/10">
+              {stats.map(({ icon: Icon, value, label }) => (
+                <div key={label} className="text-center">
+                  <Icon className="mx-auto h-4 w-4 text-brand-600 dark:text-brand-400" />
+                  <p className="mt-1.5 text-lg font-bold text-anthracite dark:text-white">{value}</p>
+                  <p className="text-[11px] leading-tight text-slate-500 dark:text-slate-400">{label}</p>
+                </div>
+              ))}
+            </div>
+          </motion.aside>
+        </div>
       </div>
+
+      <a
+        href="#competences"
+        aria-label="Découvrir la suite"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center justify-center rounded-full border border-slate-300 p-2 text-slate-500 transition-colors hover:border-brand-500 hover:text-brand-600 dark:border-white/15 dark:text-slate-400 md:flex"
+      >
+        <ArrowDown className="h-4 w-4 animate-float" />
+      </a>
     </section>
   );
 }
