@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Moon, Sun, Mail, Menu, X } from "lucide-react";
-import { profile } from "@/data/portfolioData";
 
 const links = [
   ["Compétences", "#competences"],
@@ -13,16 +12,8 @@ const links = [
 
 export default function Navbar({ onContact }: { onContact: () => void }) {
   const [activeSection, setActiveSection] = useState("");
-  const [badge, setBadge] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const d = Math.ceil(
-      (new Date(profile.availability.stage.iso).getTime() - Date.now()) / 864e5
-    );
-    setBadge(d > 0 ? `Stage dans ${d} j` : "Disponible");
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -80,14 +71,6 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
                 Rayen Suissi
               </span>
             </a>
-
-            {/* Badge de disponibilité */}
-            {badge && (
-              <div className="hidden items-center gap-2 rounded-full bg-brand-500/10 px-3 py-1.5 text-xs font-medium text-brand-700 dark:text-brand-400 sm:flex">
-                <span className="h-2 w-2 animate-pulse-soft rounded-full bg-brand-500" />
-                {badge}
-              </div>
-            )}
 
             {/* Navigation Links Desktop */}
             <div className="relative ml-auto hidden items-center gap-1 md:flex">
